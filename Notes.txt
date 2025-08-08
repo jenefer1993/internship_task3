@@ -1,0 +1,56 @@
+3. Implement an extractive summarization technique to create concise summaries of longer documents.
+Expected Outcome: A tool that generates summaries by selecting and 
+combining the most important sentences from the original text.
+
+✅ TfidfVectorizer - is a class from scikit-learn (sklearn) that converts a collection of raw text documents 
+into a matrix of TF-IDF features (Term Frequency-Inverse Document Frequency). 
+It’s commonly used in NLP tasks such as text classification, information retrieval, and summarization.
+
+✅ Purpose of TfidfVectorizer
+
+To represent text in a numerical format where:
+
+---- TF measures how frequently a term occurs in a document.
+
+---- IDF reduces the weight of commonly occurring words across documents (e.g., “the”, “and”).
+
+TF-IDF = TF × IDF
+
+
+✅ Final Notes
+ROUGE checks word overlap
+----> ROUGE-1 F1 score - Looks at single words (unigrams).
+----> ROUGE-2 F1 score - Looks at pairs of words (bigrams).
+----> ROUGE-L F1 score - Checks the longest sequence of words in the same order (Longest Common Subsequence).
+If you use long chunks of wording that match the reference, your ROUGE-L goes up.
+It’s like saying, “Did you keep a similar sentence structure?”
+
+BERTScore checks semantic similarity
+
+BERTScore uses a BERT model to understand the meaning of each word in context 
+and then compares the semantic similarity between your summary and the reference.
+
+Example:
+
+Reference: “The cat sat on the mat.”
+Your summary: “A feline rested on the rug.”
+
+ROUGE would score this low (few exact word matches).
+
+BERTScore would give a high score because “feline” ≈ “cat” and “rug” ≈ “mat” in meaning.
+
+3️⃣ What Does F1 Mean?
+The F1 score is just a balanced way of saying:
+“How much of the reference did you cover (recall) and how precise were you (precision)?”
+It balances both so you don’t get rewarded for just writing the entire reference or 
+throwing in random extra details.
+-------------------------------------------
+ROUGE Scores:
+{
+"ROUGE-1 F1":0.5289
+"ROUGE-2 F1":0.2689
+"ROUGE-L F1":0.3802
+}
+BERTScore:
+BERTScore F1: 0.896
+--------------------------------------------
